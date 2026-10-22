@@ -1,6 +1,6 @@
 ---
 name: wdjlcli
-version: 1.3.0
+version: 1.4.0
 description: 万店精灵 CLI 指令型 Skill，Agent 通过终端执行 wdjlcli 命令与工具交互，不涉及 MCP 调用
 ---
 
@@ -100,6 +100,7 @@ bash scripts/uninstall.sh
 | "登录万店精灵" / "登录账号" | `wdjlcli login` |
 | "退出登录" | `wdjlcli logout` |
 | "登录了没？" / "查看登录状态" | `wdjlcli status` |
+| "提示无权限/拒绝访问" / "数据库只读" / "修复数据目录权限" | `wdjlcli doctor --fix-permissions`（需管理员） |
 | "我有哪些店铺？" / "店铺列表" | `wdjlcli shop list` |
 | "添加一个淘宝店铺" / "绑定店铺" | `wdjlcli shop add taobao` |
 | "删除店铺" / "移除店铺" | `wdjlcli shop remove` |
@@ -167,6 +168,34 @@ wdjlcli logout
 ```
 wdjlcli status
 ```
+
+### 诊断与修复命令
+
+#### `doctor`
+
+诊断数据目录权限：打印数据目录与 bootstrap 目录路径、当前进程是否具备管理员权限，并探测 work.db / category.db / Config 等关键路径的实际读写能力。
+
+```
+wdjlcli doctor
+```
+
+- 探测全部正常时退出码为 0；存在不可写路径时逐条列出并退出码为 1。
+- 主程序（桌面端）以管理员身份运行，其创建的数据文件可能对非提权的 wdjlcli 只读；wdjlcli 启动时会先做同样的权限自检，失败会直接给出修复指令。
+
+**一键修复**（需以管理员身份运行终端）：
+
+```
+wdjlcli doctor --fix-permissions
+```
+
+- 对数据根目录和 bootstrap 目录做全树 ACL 修复，为 BUILTIN\Users 补齐修改权限（含启动自动修复覆盖不到的深层子目录）。
+- 浏览器缓存目录 Caches 由主程序独占使用，wdjlcli 不读写，修复时自动跳过。
+- 未提权执行 `--fix-permissions` 会提示需要管理员权限，退出码为 1。
+- 替代手工 icacls 批处理脚本，静默执行、逐对象跳过已授权项。
+
+| 参数 | 说明 |
+|------|------|
+| `--fix-permissions` | 全树修复数据目录 ACL（需管理员） |
 
 ### 店铺管理命令（shop）
 

@@ -1,6 +1,6 @@
 {
   "app": "wdjlcli",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "万店精灵命令行工具，用于电商多平台店铺管理、商品发布、配置管理等操作",
   "commands": [
     {
@@ -67,6 +67,26 @@
       "options": [],
       "examples": [
         "wdjlcli status"
+      ]
+    },
+    {
+      "name": "doctor",
+      "description": "诊断数据目录权限：打印数据目录/bootstrap 目录路径与提权状态，探测 work.db、category.db、Config 等关键路径的实际读写能力；--fix-permissions 需以管理员身份运行，对数据根与 bootstrap 目录做全树 Users 修改权限补齐（浏览器缓存 Caches 自动跳过）",
+      "type": "system",
+      "requiresLogin": false,
+      "options": [
+        {
+          "name": "fix-permissions",
+          "short": null,
+          "long": "fix-permissions",
+          "type": "bool",
+          "required": false,
+          "description": "全树修复数据目录 ACL（授予 Users 修改权限），需以管理员身份运行终端"
+        }
+      ],
+      "examples": [
+        "wdjlcli doctor",
+        "wdjlcli doctor --fix-permissions"
       ]
     },
     {
@@ -601,6 +621,7 @@
   },
   "commandCategories": {
     "auth": { "description": "身份认证相关命令", "commands": ["login", "logout", "status"] },
+    "system": { "description": "诊断与修复相关命令", "commands": ["doctor"] },
     "shop": { "description": "店铺管理相关命令", "commands": ["shop list", "shop add", "shop remove"] },
     "config": { "description": "配置管理相关命令", "commands": ["config list", "config get", "config set"] },
     "publish": { "description": "商品发布相关命令", "commands": ["publish links", "publish list", "publish datapacket", "publish transfer"] },

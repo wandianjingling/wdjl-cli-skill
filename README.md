@@ -148,6 +148,12 @@ wdjlcli publish list --shopid 店铺ID
 wdjlcli publish transfer --sourceshopid 来源店铺ID --shopid 目标店铺ID
 ```
 
+**数据目录权限修复**（出现"无权限/拒绝访问/数据库只读"时，需管理员终端）
+
+```bash
+wdjlcli doctor --fix-permissions
+```
+
 ## 许可证
 
 [MIT License](./LICENSE)
