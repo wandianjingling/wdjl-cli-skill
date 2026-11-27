@@ -1258,7 +1258,8 @@ JSON 数组，每个店铺一项。公共字段：
 | `SizeChartTemplate` | string? | 尺码模板名称 |
 | `SizeChartTemplateId` | string? | 尺码模板ID |
 | `SendAddressId` | string? | 发货地址ID |
-| `MinBuyCount` | int | 最小起订量（默认0） |
+| `MinBuyCountMode` | int | 最低起订量取值：1=同步上家（默认；店铺互传 SourceBeginAmount / API 采集 minOrderQuantity），0=自定义 |
+| `MinBuyCount` | int | 自定义最小起订量（Mode=0 使用；Mode=1 无上家值时回退；默认0→上货按1） |
 | `SkuWeight` | int? | SKU重量（克），填写后同一值应用到全部SKU |
 
 **PlatExten — TikTok（TKPlatExten）**：
