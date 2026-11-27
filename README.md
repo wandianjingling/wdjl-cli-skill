@@ -142,6 +142,13 @@ wdjlcli publish links --url 商品链接 --shopid 店铺ID1,店铺ID2,店铺ID3
 wdjlcli publish list --shopid 店铺ID
 ```
 
+**启动/停止单个或多个店铺上货**（持续上货需保持 daemon 或 REPL 运行）
+
+```bash
+wdjlcli publish start --shopid 店铺ID1,店铺ID2
+wdjlcli publish stop --shopid 店铺ID1,店铺ID2
+```
+
 **店铺互传（店铺搬家）**
 
 ```bash

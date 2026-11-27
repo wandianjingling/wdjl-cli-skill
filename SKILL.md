@@ -1,6 +1,6 @@
 ---
 name: wdjlcli
-version: 1.4.0
+version: 1.5.0
 description: 万店精灵 CLI 指令型 Skill，Agent 通过终端执行 wdjlcli 命令与工具交互，不涉及 MCP 调用
 ---
 
@@ -107,6 +107,8 @@ bash scripts/uninstall.sh
 | "帮我采集这个链接" / "上货" / "铺货" | `wdjlcli publish links --url <URL>` |
 | "把链接同时上货到多个店铺" / "多店铺货" | `wdjlcli publish links --url <URL> --shopid <店铺ID1,店铺ID2>` |
 | "查看待上传商品" / "上货列表" | `wdjlcli publish list` |
+| "启动上货" / "多店开始上货" | `wdjlcli publish start --shopid <店铺ID1,店铺ID2>` |
+| "停止上货" / "暂停多店上货" | `wdjlcli publish stop --shopid <店铺ID1,店铺ID2>` |
 | "店铺互传" / "店铺搬家" / "把A店商品复制到B店" | `wdjlcli publish transfer --sourceshopid <来源店铺ID> --shopid <目标店铺ID>` |
 | "批量改价" / "批量改标题" / "批量改库存" / "批量修改商品" | `wdjlcli goodsupdate submit -s <店铺ID> -t <类型>` |
 | "查看批量修改记录" / "批量修改进度" | `wdjlcli goodsupdate records` |
@@ -280,6 +282,40 @@ wdjlcli publish list --shopid <店铺ID>
 | 参数 | 必填 | 说明 |
 |------|------|------|
 | `--shopid` | 否 | 指定店铺 ID，不指定则交互式选择当前工作店铺 |
+
+#### `publish start`
+
+启动单个或多个店铺的上货队列。**需登录**。
+
+```
+wdjlcli publish start --shopid <店铺ID>
+wdjlcli publish start --shopid <店铺ID1,店铺ID2,店铺ID3>
+```
+
+| 参数 | 必填 | 说明 |
+|------|------|------|
+| `-s\|--shopid` | 否 | 店铺 ID，支持逗号、分号或空白分隔，按输入顺序去重；不指定则打印店铺列表并交互输入 |
+
+- 启动前逐店校验登录状态、订购有效期和待上货商品；已在上货中的店铺不会重复启动。
+- 单店失败不会中断其他店铺，每店分别输出成功或失败原因。至少一店启动成功返回 0，全部失败返回 1。
+- 上货在当前 CLI 进程后台执行。**必须使用 daemon/REPL 保活**；普通单次 CLI 进程退出后上货会中断。
+
+#### `publish stop`
+
+停止单个或多个店铺当前正在执行的上货。**需登录**。
+
+```
+wdjlcli publish stop --shopid <店铺ID>
+wdjlcli publish stop --shopid <店铺ID1,店铺ID2,店铺ID3>
+```
+
+| 参数 | 必填 | 说明 |
+|------|------|------|
+| `-s\|--shopid` | 否 | 店铺 ID，支持逗号、分号或空白分隔，按输入顺序去重；不指定则打印店铺列表并交互输入 |
+
+- 仅停止状态为上货中的店铺，其他店铺逐条返回失败原因；单店失败不影响其余店铺。
+- 至少一店停止成功返回 0，全部失败返回 1。
+- 跨命令停止时必须让 `start`、`stop` 连接同一个 daemon；不能停止另一个独立 CLI 进程中的内存任务。
 
 #### `publish datapacket`
 
@@ -865,7 +901,9 @@ wdjlcli config set -k shop.freight -s <店铺ID>
 
 10. **批量修改批次中断**：`goodsupdate submit` 提交的批次在 CLI 单次进程退出时会被中断并标记为退出取消，长任务请使用 daemon/REPL 模式，或保持默认的 `--wait` 等待到批次终态再退出。
 
-11. 当前 CLI 程序按照标准规范实现，输入命令前可先使用 `wdjlcli <command> -h` 或 `wdjlcli <command> --help` 查看命令参数。
+11. **上货进程保活**：`publish start` 启动的后台队列需要 daemon/REPL 保持运行；`publish stop` 只能控制同一进程内的店铺任务，跨命令使用时通过同一 daemon 自动转发。
+
+12. 当前 CLI 程序按照标准规范实现，输入命令前可先使用 `wdjlcli <command> -h` 或 `wdjlcli <command> --help` 查看命令参数。
 
 ## 上货配置参数参考
 

@@ -1,6 +1,6 @@
 {
   "app": "wdjlcli",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "万店精灵命令行工具，用于电商多平台店铺管理、商品发布、配置管理等操作",
   "commands": [
     {
@@ -279,6 +279,46 @@
       "examples": [
         "wdjlcli publish list",
         "wdjlcli publish list -s shop001"
+      ]
+    },
+    {
+      "name": "publish start",
+      "description": "启动单个或多个店铺的上货队列，逐店校验并输出结果；持续上货需保持 daemon 或 REPL 运行",
+      "type": "publish",
+      "requiresLogin": true,
+      "options": [
+        {
+          "name": "shop",
+          "short": "s",
+          "long": "shopid",
+          "type": "string",
+          "required": false,
+          "description": "店铺ID，支持逗号、分号或空白分隔多个店铺；不指定则显示店铺列表供输入"
+        }
+      ],
+      "examples": [
+        "wdjlcli publish start -s shop001",
+        "wdjlcli publish start -s shop001,shop002,shop003"
+      ]
+    },
+    {
+      "name": "publish stop",
+      "description": "停止单个或多个店铺当前正在执行的上货；跨命令停止需连接同一 daemon",
+      "type": "publish",
+      "requiresLogin": true,
+      "options": [
+        {
+          "name": "shop",
+          "short": "s",
+          "long": "shopid",
+          "type": "string",
+          "required": false,
+          "description": "店铺ID，支持逗号、分号或空白分隔多个店铺；不指定则显示店铺列表供输入"
+        }
+      ],
+      "examples": [
+        "wdjlcli publish stop -s shop001",
+        "wdjlcli publish stop -s shop001,shop002,shop003"
       ]
     },
     {
@@ -624,7 +664,7 @@
     "system": { "description": "诊断与修复相关命令", "commands": ["doctor"] },
     "shop": { "description": "店铺管理相关命令", "commands": ["shop list", "shop add", "shop remove"] },
     "config": { "description": "配置管理相关命令", "commands": ["config list", "config get", "config set"] },
-    "publish": { "description": "商品发布相关命令", "commands": ["publish links", "publish list", "publish datapacket", "publish transfer"] },
+    "publish": { "description": "商品发布相关命令", "commands": ["publish links", "publish list", "publish start", "publish stop", "publish datapacket", "publish transfer"] },
     "goodsupdate": { "description": "商品批量修改相关命令", "commands": ["goodsupdate submit", "goodsupdate records", "goodsupdate items", "goodsupdate cancel", "goodsupdate retry"] },
     "subscribe": { "description": "权益订购相关命令", "commands": ["subscribe add"] }
   }
