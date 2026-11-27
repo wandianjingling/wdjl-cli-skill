@@ -2,7 +2,7 @@
 
 让 AI Agent 能够通过 CLI 命令操控万店精灵，实现电商商品采集、上货、店铺管理等自动化操作。
 
-仓库地址：https://github.com/wandianjingling/wdjl-cli-skill
+仓库地址：https://gitee.com/lzp999/wdjl-cli-skill
 
 ---
 
@@ -40,19 +40,19 @@
 ### Qoder IDE
 
 ```bash
-git clone https://github.com/wandianjingling/wdjl-cli-skill.git .qoder/skills/wdjl-cli-skill
+git clone https://gitee.com/lzp999/wdjl-cli-skill.git .qoder/skills/wdjl-cli-skill
 ```
 
 ### GitHub Copilot
 
 ```bash
-git clone https://github.com/wandianjingling/wdjl-cli-skill.git .github/skills/wdjl-cli-skill
+git clone https://gitee.com/lzp999/wdjl-cli-skill.git .github/skills/wdjl-cli-skill
 ```
 
 ### Claude Code
 
 ```bash
-git clone https://github.com/wandianjingling/wdjl-cli-skill.git .claude/skills/wdjl-cli-skill
+git clone https://gitee.com/lzp999/wdjl-cli-skill.git .claude/skills/wdjl-cli-skill
 ```
 
 ## 文件结构
